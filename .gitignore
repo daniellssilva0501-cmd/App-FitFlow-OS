@@ -1,18 +1,16 @@
 # Dependências
 node_modules/
+vendor/
 
 # Variáveis de ambiente (nunca vão para o GitHub)
 .env
 .env.local
 *.env
+!.env.example
 
 # Builds
 dist/
 build/
-
-# Supabase local
-supabase/.branches
-supabase/.temp
 
 # Sistema e editor
 .DS_Store

@@ -10,10 +10,24 @@ Autor: Daniel Lourival Souza da Silva (n.º 2025057)
 | Pasta | Conteúdo |
 |---|---|
 | `frontend/` | Interface em React (Vite), PWA |
-| `backend/` | API em Node.js (Express) |
-| `supabase/` | Migrações da base de dados PostgreSQL |
+| `backend/` | API em Laravel (PHP) |
 | `docs/` | Relatório e diagramas |
 
 ## Tecnologias
 
-React · Node.js (Express) · PostgreSQL (Supabase) · Supabase Auth (Google) · Open Food Facts API
+React · Laravel · MySQL · Laravel Sanctum · Laravel Socialite (Google) · Open Food Facts API
+
+## Como correr
+
+### Back-end
+    cd backend
+    composer install
+    cp .env.example .env
+    php artisan key:generate
+    php artisan migrate
+    php artisan serve
+
+### Front-end
+    cd frontend
+    npm install
+    npm run dev
