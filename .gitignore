@@ -1,0 +1,20 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (nunca vão para o GitHub)
+.env
+.env.local
+*.env
+
+# Builds
+dist/
+build/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
