@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Login com conta Google (Laravel Socialite).
+    // Os valores ficam no .env e nunca vão para o GitHub.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', 'http://localhost:8000/auth/google/callback'),
+    ],
+
 ];
