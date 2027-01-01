@@ -16,3 +16,7 @@ build/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Ficheiros de instruções para assistentes de programação
+CLAUDE.md
+AGENTS.md

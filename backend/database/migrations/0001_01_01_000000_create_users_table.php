@@ -4,11 +4,13 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/**
+ * Tabelas base do Laravel: utilizadores, recuperação de palavra-passe e sessões.
+ * Alterada para o FitFlow OS: login com Google, perfis, estado da conta,
+ * fuso horário e data do consentimento (RGPD).
+ */
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -16,7 +18,25 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+
+            // O login é feito com a conta Google, por isso a palavra-passe é opcional.
+            $table->string('password')->nullable();
+            $table->string('google_id')->nullable()->unique();
+            $table->string('avatar_url')->nullable();
+
+            // Perfil: user (utilizador), nutritionist (nutricionista) ou admin (administrador).
+            $table->string('role', 20)->default('user')->index();
+
+            // Estado da conta: active, pending (nutricionista à espera de aprovação) ou rejected.
+            $table->string('status', 20)->default('active')->index();
+
+            // As datas são guardadas em UTC; o fuso horário serve para mostrar o plano à hora local.
+            $table->string('timezone', 64)->default('Europe/Lisbon');
+
+            // Data em que o utilizador aceitou o tratamento dos dados de saúde (RGPD).
+            // Enquanto estiver vazia, a aplicação não guarda dados de saúde.
+            $table->timestamp('consent_at')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
         });
@@ -37,9 +57,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('users');
